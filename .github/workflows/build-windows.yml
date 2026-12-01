@@ -1,1 +1,130 @@
+name: Build Windows
+
+# Compila ArtNet Stage 4.11.0 (Tauri 2) su Windows e pubblica gli eseguibili come Artifacts.
+# Si avvia a ogni push su main/master, su ogni pull request, su richiesta (Actions → Run workflow)
+# e su ogni tag "v*" (in quel caso allega i file anche a una Release di GitHub).
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  APP_VERSION: '4.11.0'
+
+jobs:
+  build:
+    name: Windows x64 (.exe, installer NSIS, .msi)
+    runs-on: windows-latest
+    timeout-minutes: 75
+
+    steps:
+      - name: Scarica il codice
+        uses: actions/checkout@v4
+
+      - name: Controlla che la versione sia 4.11.0 ovunque
+        shell: pwsh
+        run: |
+          $expected = $env:APP_VERSION
+          $pkg   = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $conf  = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          $cargo = (Select-String -Path src-tauri/Cargo.toml -Pattern '^version\s*=\s*"([^"]+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
+          Write-Host "package.json=$pkg  tauri.conf.json=$conf  Cargo.toml=$cargo  atteso=$expected"
+          if (($pkg -ne $expected) -or ($conf -ne $expected) -or ($cargo -ne $expected)) {
+            throw "Le versioni non coincidono con $expected"
+          }
+
+      - name: Installa Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Installa Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache di Cargo
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: 'src-tauri -> target'
+
+      - name: Installa le dipendenze npm
+        run: npm install --no-audit --no-fund
+
+      - name: Controllo TypeScript (non bloccante)
+        continue-on-error: true
+        run: npm run typecheck
+
+      - name: Test unitari TypeScript (non bloccante)
+        continue-on-error: true
+        run: npm test
+
+      - name: Compila l'app e l'installer NSIS
+        run: npm run tauri build -- --bundles nsis
+
+      - name: Crea l'installer MSI (non bloccante)
+        continue-on-error: true
+        run: npm run tauri build -- --bundles msi
+
+      - name: Raccogli i file con il nome di versione
+        shell: pwsh
+        run: |
+          $v = $env:APP_VERSION
+          $rel = 'src-tauri/target/release'
+          New-Item -ItemType Directory -Force -Path dist-release | Out-Null
+
+          $exe = Join-Path $rel 'artnetstage.exe'
+          if (-not (Test-Path $exe)) { throw "Eseguibile non trovato: $exe" }
+          Copy-Item $exe "dist-release/ArtNetStage-$v-win-x64-portable.exe"
+
+          $setup = Get-ChildItem "$rel/bundle/nsis" -Filter '*-setup.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($null -eq $setup) { throw 'Installer NSIS non trovato' }
+          Copy-Item $setup.FullName "dist-release/ArtNetStage-$v-win-x64-setup.exe"
+
+          $msi = Get-ChildItem "$rel/bundle/msi" -Filter '*.msi' -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($null -ne $msi) { Copy-Item $msi.FullName "dist-release/ArtNetStage-$v-win-x64.msi" }
+
+          Get-ChildItem dist-release | Format-Table Name, Length
+
+      - name: Artifact — eseguibile portatile
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtNetStage-${{ env.APP_VERSION }}-portable
+          path: dist-release/ArtNetStage-${{ env.APP_VERSION }}-win-x64-portable.exe
+          if-no-files-found: error
+
+      - name: Artifact — installer NSIS
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtNetStage-${{ env.APP_VERSION }}-setup
+          path: dist-release/ArtNetStage-${{ env.APP_VERSION }}-win-x64-setup.exe
+          if-no-files-found: error
+
+      - name: Artifact — installer MSI
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtNetStage-${{ env.APP_VERSION }}-msi
+          path: dist-release/ArtNetStage-${{ env.APP_VERSION }}-win-x64.msi
+          if-no-files-found: ignore
+
+      - name: Pubblica la Release (solo sui tag v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ArtNet Stage ${{ env.APP_VERSION }} per Windows
+          files: dist-release/*
+          fail_on_unmatched_files: false
+
+      - name: Test unitari Rust (non bloccante)
+        continue-on-error: true
+        working-directory: src-tauri
+        run: cargo test --lib
 
