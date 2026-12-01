@@ -1,0 +1,290 @@
+/* Scheda «Luci»: a sinistra la catena, a destra l'editor della luce selezionata. */
+.luci {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(340px, 410px) minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px;
+}
+.luci-left,
+.luci-right {
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 4px;
+}
+.luci-left > .card,
+.luci-right > .card,
+.luci-right > .profile-editor {
+  flex: none;
+}
+.profile-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.empty-state {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-2);
+  text-align: center;
+  max-width: 340px;
+}
+.label-w {
+  width: 78px;
+  flex: none;
+  color: var(--text-2);
+}
+
+/* Elenco luci */
+.fixture-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 8px;
+}
+.fixture-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.04);
+  text-align: left;
+  cursor: pointer;
+}
+.fixture-row:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+.fixture-row.on {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.fixture-names {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.fixture-names b,
+.fixture-names small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fixture-names small {
+  color: var(--text-3);
+  font-size: 11.5px;
+}
+.fixture-conflict {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--danger);
+  font-size: 11.5px;
+}
+.fixture-addr {
+  font-size: 12px;
+  color: var(--text-2);
+}
+.fixture-addr.bad {
+  color: var(--danger);
+}
+.conflict-box {
+  margin: 6px 0 4px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgba(220, 40, 40, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 12.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.conflict-box .row {
+  align-items: flex-start;
+}
+
+/* Mappatura canali */
+.chan-list {
+  display: flex;
+  flex-direction: column;
+}
+.chan-row {
+  padding: 6px 4px 7px;
+  border-bottom: 1px solid var(--line-soft);
+  border-top: 3px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.chan-row.drop {
+  border-top-color: var(--accent);
+  background: var(--accent-soft);
+}
+.chan-end {
+  height: 8px;
+  border-radius: 4px;
+  margin: 3px 4px 0;
+}
+.chan-end.drop {
+  background: var(--accent);
+}
+.chan-grip {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 26px;
+  color: var(--text-3);
+  cursor: grab;
+  flex: none;
+}
+.chan-grip:hover {
+  color: var(--text);
+}
+.chan-badge {
+  flex: none;
+  min-width: 56px;
+  text-align: center;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: var(--accent-soft);
+  font-weight: 700;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+.chan-dmx {
+  flex: none;
+  width: 66px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-2);
+}
+.chan-dmx.over {
+  color: var(--danger);
+}
+.chan-arrows {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+}
+.chan-arrows .icon-btn {
+  width: 22px;
+  height: 14px;
+  border-radius: 4px;
+}
+.chan-qlab {
+  padding-left: 26px;
+}
+.chan-qlab-icon {
+  color: var(--accent);
+}
+.chan-hint {
+  padding-left: 26px;
+  font-size: 11.5px;
+}
+
+/* Ruota colori, gobo, pixel */
+.range-title {
+  width: 150px;
+  flex: none;
+}
+.wheel-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.wheel-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+.wheel-cell span {
+  width: 26px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.wheel-cell small {
+  font-size: 9px;
+  color: var(--text-3);
+}
+.gobo-thumb {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 6px;
+  border: 1px dashed rgba(255, 255, 255, 0.35);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--text-3);
+  background: #000;
+}
+.gobo-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: auto;
+}
+.gobo-row {
+  align-items: flex-start;
+}
+.pixel-map {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.pixel-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  min-width: 46px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line-soft);
+}
+.pixel-cell b {
+  font-size: 12px;
+}
+.pixel-cell small {
+  display: flex;
+  gap: 3px;
+}
+.pixel-cell i {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 0 3px;
+  border-radius: 3px;
+  color: #000;
+}
+.pixel-cell i.r {
+  background: #ff6e6e;
+}
+.pixel-cell i.g {
+  background: #69f0ae;
+}
+.pixel-cell i.b {
+  background: #82b1ff;
+}
+.pixel-cell i.w {
+  background: #eee;
+}
+
+@media (max-width: 1180px) {
+  .luci {
+    grid-template-columns: minmax(300px, 340px) minmax(0, 1fr);
+  }
+}

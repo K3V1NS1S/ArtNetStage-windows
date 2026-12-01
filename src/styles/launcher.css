@@ -1,0 +1,200 @@
+/* Schermata di avvio, in stile «CleanMyMac»: a sinistra icona e azioni, a destra i progetti recenti. */
+.launcher {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  background:
+    radial-gradient(900px 600px at 20% 15%, color-mix(in srgb, var(--grad-a) 26%, transparent), transparent 70%),
+    radial-gradient(800px 600px at 90% 90%, color-mix(in srgb, var(--grad-b) 24%, transparent), transparent 70%),
+    linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+}
+.launcher-main {
+  flex: 1.1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 40px;
+}
+.launcher-spacer {
+  flex: 1;
+}
+.launcher-icon {
+  width: 132px;
+  height: 132px;
+  border-radius: 30px;
+  box-shadow: 0 18px 50px color-mix(in srgb, var(--grad-b) 45%, transparent);
+  margin-bottom: 22px;
+}
+.launcher-title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.launcher-title h1 {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.launcher-title p {
+  margin-top: 6px;
+  color: var(--text-2);
+  font-size: 14.5px;
+}
+.launcher-actions {
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 20px;
+  text-align: left;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: linear-gradient(var(--glass-hi), var(--glass-hi)), var(--glass);
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+  transition: transform 0.08s, border-color 0.12s, background 0.12s;
+}
+.action-btn:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1)), var(--glass);
+}
+.action-btn:active {
+  transform: scale(0.99);
+}
+.action-btn.prominent {
+  background: linear-gradient(135deg, var(--grad-a), var(--grad-b));
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #fff;
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--grad-b) 40%, transparent);
+}
+.action-btn.prominent:hover {
+  filter: brightness(1.1);
+}
+.action-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.action-text b {
+  font-size: 16px;
+}
+.action-text small {
+  font-size: 12.5px;
+  opacity: 0.78;
+}
+.launcher-divider {
+  width: 1px;
+  margin: 28px 0;
+  background: var(--line);
+}
+.launcher-recents {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 26px 22px;
+}
+.recents-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.recents-head h2 {
+  font-size: 18px;
+}
+.recents-empty {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-2);
+  text-align: center;
+}
+.recents-list {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+}
+.recent-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line-soft);
+  background: linear-gradient(var(--glass-hi), var(--glass-hi)), var(--glass);
+  cursor: pointer;
+  flex: none;
+}
+.recent-row:hover {
+  border-color: rgba(255, 255, 255, 0.26);
+  background: linear-gradient(rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.09)), var(--glass);
+}
+.recent-row.missing {
+  opacity: 0.6;
+  cursor: default;
+}
+.recent-icon {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #1a1206;
+  background: linear-gradient(135deg, #ffab40, #ff6d00);
+}
+.recent-row.missing .recent-icon {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text-2);
+}
+.recent-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.recent-text b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.recent-text small {
+  color: var(--text-3);
+  font-size: 11.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.recent-text small.path {
+  color: var(--text-2);
+}
+.recent-text small.not-found {
+  color: var(--warn);
+}
+.recent-remove {
+  flex: none;
+  border: none;
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.recent-remove:hover {
+  color: #ff8a80;
+}

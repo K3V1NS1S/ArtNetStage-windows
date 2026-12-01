@@ -1,0 +1,81 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ArtNet Stage",
+  "version": "4.11.0",
+  "identifier": "local.artnetstage.windows",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "title": "ArtNet Stage 4.11.0",
+        "url": "index.html",
+        "width": 1480,
+        "height": 900,
+        "minWidth": 1100,
+        "minHeight": 680,
+        "center": true,
+        "resizable": true,
+        "decorations": false,
+        "transparent": false,
+        "shadow": true,
+        "dragDropEnabled": false,
+        "backgroundColor": "#071417"
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis",
+      "msi"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "publisher": "ArtNet Stage",
+    "copyright": "ArtNet Stage 4.11.0",
+    "shortDescription": "Preparazione dei progetti QLab 5 da Windows",
+    "longDescription": "ArtNet Stage 4.11.0: prepara i progetti QLab 5 da PC Windows. Scheda Luci per configurare le fixture (canali DMX, parametri QLab, ruota colori, strobo, gobo, prisma, barre LED) e scheda QLab per audio, marker, luci coinvolte, pacchetto per l'IA e Text Cue. Legge e scrive i progetti .artnetstage della versione macOS.",
+    "fileAssociations": [
+      {
+        "ext": [
+          "artnetstage"
+        ],
+        "name": "Progetto ArtNet Stage",
+        "description": "Progetto ArtNet Stage",
+        "role": "Editor"
+      }
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "languages": [
+          "Italian",
+          "English"
+        ],
+        "displayLanguageSelector": false,
+        "installMode": "currentUser",
+        "compression": "lzma"
+      },
+      "wix": {
+        "language": "it-IT"
+      }
+    }
+  }
+}
